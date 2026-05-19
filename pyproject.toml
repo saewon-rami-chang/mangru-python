@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mangru"
+version = "0.1.0"
+description = "Python client for the Mangru sensor data API — a planetary network of public environmental sensors."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sae-won Rami Chang", email = "changrami@gmail.com" },
+]
+keywords = ["sensors", "weather", "air-quality", "environmental-data", "research", "api-client"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+dependencies = [
+    "requests>=2.28",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+# Adds spatial DataFrame support (the `geo=True` flag on readings/stations).
+# geopandas pulls in shapely, pyproj, fiona — heavy, hence opt-in.
+geo = [
+    "geopandas>=0.13",
+    "shapely>=2.0",
+]
+# Development dependencies for tests, linting, and local builds.
+dev = [
+    "pytest>=7.4",
+    "responses>=0.24",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage      = "https://mangru.live"
+Documentation = "https://docs.mangru.live"
+Repository    = "https://github.com/saewon-rami-chang/mangru-python"
+Issues        = "https://github.com/saewon-rami-chang/mangru-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mangru"]
